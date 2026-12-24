@@ -88,7 +88,7 @@ footer p{max-width:46em}
 <header><div class="in">
   <a class="logo" href="#top"><img src="hark-icon.png" alt="">Hark</a>
   <nav aria-label="Main"><a href="#how">How it works</a><a href="#platform">Platform</a><a href="#results">Results</a><a href="#start">Getting started</a></nav>
-  <button class="btn" data-chat>Book a demo</button>
+  <button class="btn" id="book-demo">Book a demo</button>
 </div></header>
 
 <main id="top">
@@ -96,7 +96,7 @@ footer p{max-width:46em}
   <div>
     <h1>Find out why your numbers moved, from the customers who moved them</h1>
     <p class="lead">Hark collects customer feedback by video, voice and text, then connects it to your order and product data so your team knows what to fix.</p>
-    <button class="btn" data-chat>Talk to us</button>
+    <button class="btn" id="talk-to-us">Talk to us</button>
   </div>
   <div>
     <div class="shot">
@@ -166,7 +166,7 @@ footer p{max-width:46em}
 <section class="band end"><div class="in">
   <h2>What do you want to understand about your customers?</h2>
   <p>Ask Harold, the AI assistant on this page. Harold can answer questions and find a time for a 30-minute demo.</p>
-  <button class="btn" data-chat>Start a chat</button>
+  <button class="btn" id="start-chat">Start a chat</button>
 </div></section>
 </main>
 
@@ -176,18 +176,25 @@ footer p{max-width:46em}
 </div></footer>
 <p id="chat-note" role="status" hidden>The chat has not loaded. Reload the page and try again.</p>
 <script>
-// Every "Book a demo" style button opens the Atonom chat
-document.addEventListener("click", e => {
-  if (!e.target.closest("[data-chat]")) return;
-  const panel = document.getElementById("atonom-panel");
+// Buttons that open the chat, by id. To add one, give it an id and list it here.
+const buttonList = ["book-demo", "talk-to-us", "start-chat"];
+
+// ChatFunnels._internal.loadBot(2033) returns an error for Harold and leaves the chat closed,
+// so this opens the chat window itself
+function openChat() {
   const launcher = document.getElementById("atonom-launcher");
-  const note = document.getElementById("chat-note");
-  if (!launcher) {
-    note.hidden = false;
-    setTimeout(() => { note.hidden = true; }, 5000);
+  const panel = document.getElementById("atonom-panel");
+  if (launcher) {
+    if (!panel?.classList.contains("is-open")) launcher.click();
     return;
   }
-  if (!panel?.classList.contains("is-open")) launcher.click();
+  const note = document.getElementById("chat-note");
+  note.hidden = false;
+  setTimeout(() => { note.hidden = true; }, 5000);
+}
+
+buttonList.forEach(id => {
+  document.getElementById(id)?.addEventListener("click", openChat);
 });
 </script>
 <!-- Atonom website chat -->
