@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hark chat demo by Atonom</title>
+<meta name="description" content="A mock website built by Atonom to demo an AI sales chat. Not Hark's real website.">
+<link rel="icon" href="hark-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002b44;--deep:#001f32;--panel:#0b3a56;--teal:#56e3d3;--sea:#0b6f69;--ink:#0b2536;--soft:#4a5f6c;--line:#d5e0e3;--serif:"Hedvig Letters Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:17px/1.55 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:20px;line-height:1.3;margin:0 0 6px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.flag{background:var(--teal);color:var(--navy);font-size:14px;font-weight:500;text-align:center;padding:8px 20px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px max(5vw,20px)}
+header .in{display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:9px;font-size:26px;font-weight:600;text-decoration:none}
+.logo img{width:32px;height:32px}
+nav{display:flex;gap:28px;margin:0 auto}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-block;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;background:var(--teal);color:var(--navy);border:0;border-radius:99px;padding:14px 24px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#8aeee2}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+main :focus-visible{outline-color:#2eafa1}
+.hero{background:var(--navy);color:#fff;padding-bottom:clamp(120px,13vw,170px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,5vw,76px);align-items:center}
+.hero p.lead{font-size:20px;color:#c9dbe3;margin:22px 0 30px;max-width:30em}
+.shot{background:var(--panel);border-radius:22px;padding:22px;box-shadow:0 30px 60px #00121f66}
+.metric{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:4px 4px 18px}
+.metric b{display:block;font:400 46px/1 var(--serif)}
+.metric span{font-size:14px;color:#c9dbe3}
+.metric svg{width:46%;height:70px}
+.voice{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.voice i{width:44px;height:44px;border-radius:50%;background:#d8f7f3;display:grid;place-items:center}
+.voice svg{width:22px;height:22px;stroke:var(--sea);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.voice small{display:block;color:var(--soft);font-size:14px}
+.why{background:var(--teal);color:var(--navy);border-radius:14px;padding:16px;margin-top:10px}
+.why b{display:block}
+.note{font-size:13px;color:#a9c2cd;margin-top:12px}
+.head{max-width:720px;margin-bottom:clamp(30px,4vw,52px)}
+.head p{font-size:19px;color:var(--soft);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.steps svg{width:100%;height:auto;display:block;margin-bottom:20px;border-radius:18px;background:#e2f8f5}
+.steps p,.feat p{color:var(--soft)}
+.plat{background:#eaf4f5}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.feat dl{margin:0;display:grid;gap:22px}
+.feat dt{font-weight:600;font-size:20px}
+.feat dd{margin:4px 0 0;color:var(--soft)}
+.emmy{background:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 44px #002b441f}
+.emmy h3{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.emmy h3 img{width:26px}
+.feat .ask{background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;padding:12px 16px;margin:0 0 14px 14%;width:fit-content}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:12px;align-items:center;font-size:15px;margin:10px 0}
+.bar div{height:14px;border-radius:7px;background:#2eafa1}
+.emmy small{color:var(--soft);display:block;margin-top:14px}
+.results{background:var(--sea);color:#fff}
+.results ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.results b{display:block;font:400 clamp(42px,5vw,64px)/1 var(--serif);margin-bottom:10px}
+.results .src{margin-top:34px;font-size:15px}
+.line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:3px solid var(--teal);padding-top:22px}
+.end{background:var(--navy);color:#fff;text-align:center}
+.end p{color:#c9dbe3;font-size:19px;margin:16px auto 28px;max-width:34em}
+footer{background:var(--deep);color:#c9dbe3;padding:40px max(5vw,20px) 150px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer p{max-width:46em}
+#chat-note{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border-radius:12px;padding:14px 18px;box-shadow:0 10px 34px #00121f55;z-index:9}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto;padding:12px 18px}.hero .in,.feat{grid-template-columns:minmax(0,1fr)}.results ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.steps,.line{grid-template-columns:minmax(0,1fr)}.shot,.emmy{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="flag">Demo page made by Atonom to show the chat. This is not Hark's website. Meetings booked in the chat are real.</div>
+<header><div class="in">
+  <a class="logo" href="#top"><img src="hark-icon.png" alt="">Hark</a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#platform">Platform</a><a href="#results">Results</a><a href="#start">Getting started</a></nav>
+  <button class="btn" data-chat>Book a demo</button>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <h1>Find out why your numbers moved, from the customers who moved them</h1>
+    <p class="lead">Hark collects customer feedback by video, voice and text, then connects it to your order and product data so your team knows what to fix.</p>
+    <button class="btn" data-chat>Talk to us</button>
+  </div>
+  <div>
+    <div class="shot">
+      <div class="metric"><div><span>Returns, last 30 days</span><b>+18%</b></div>
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 58 L30 54 L60 56 L90 48 L120 44 L150 26 L200 10 V70 H0Z" fill="#56e3d333"/><path d="M0 58 L30 54 L60 56 L90 48 L120 44 L150 26 L200 10" fill="none" stroke="#56e3d3" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="voice"><i><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></i><div>“The medium fits like a small now.”<small>Voice note, second order</small></div></div>
+      <div class="voice"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 11l6-3v8l-6-3"/></svg></i><div>“I love the color, but I had to send it back.”<small>Video, first order</small></div></div>
+      <div class="why"><b>Why it moved</b>Sizing changed on one product after the last restock.</div>
+    </div>
+    <p class="note">Sample data for illustration.</p>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <div class="head"><h2>Feedback that arrives without anyone chasing it</h2></div>
+  <div class="steps">
+    <div><svg viewBox="0 0 360 210" aria-hidden="true"><rect x="120" y="22" width="120" height="220" rx="18" fill="#002b44"/><rect x="129" y="32" width="102" height="200" rx="10" fill="#fff"/><rect x="140" y="50" width="70" height="8" rx="4" fill="#002b44"/><rect x="140" y="74" width="80" height="34" rx="9" fill="#56e3d3"/><rect x="140" y="116" width="80" height="34" rx="9" fill="#a9ede5"/><rect x="140" y="158" width="80" height="34" rx="9" fill="#d8f7f3"/></svg>
+      <h3>Ask at the right moment</h3><p>Requests go out after a purchase, during a support issue or in a survey, triggered by what the customer did.</p></div>
+    <div><svg viewBox="0 0 360 210" aria-hidden="true"><g fill="none" stroke="#2eafa1" stroke-width="4"><path d="M90 50C170 50 170 105 215 105M90 105H215M90 160C170 160 170 105 215 105"/></g><g fill="#002b44"><circle cx="82" cy="50" r="22"/><circle cx="82" cy="105" r="22"/><circle cx="82" cy="160" r="22"/></g><circle cx="256" cy="105" r="46" fill="#56e3d3"/><path d="M238 105l12 13 24-27" fill="none" stroke="#002b44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Connect it to the order</h3><p>Each response is tied to the product, spend and order history behind it, down to the SKU.</p></div>
+    <div><svg viewBox="0 0 360 210" aria-hidden="true"><rect x="60" y="36" width="240" height="138" rx="16" fill="#fff"/><rect x="84" y="62" width="180" height="18" rx="9" fill="#002b44"/><rect x="84" y="96" width="122" height="18" rx="9" fill="#2eafa1"/><rect x="84" y="130" width="70" height="18" rx="9" fill="#56e3d3"/></svg>
+      <h3>See the reason</h3><p>AI groups the responses into themes and summaries, so the team can act on the cause.</p></div>
+  </div>
+</div></section>
+
+<section class="band plat" id="platform"><div class="in feat">
+  <div class="emmy">
+    <h3><img src="hark-icon.png" alt="">Emmy, the AI analyst</h3>
+    <p class="ask">Why are people canceling their subscription?</p>
+    <div class="bar"><span>Too much product</span><div style="width:92%"></div><span>46%</span></div>
+    <div class="bar"><span>Delivery timing</span><div style="width:56%"></div><span>28%</span></div>
+    <div class="bar"><span>Price</span><div style="width:32%"></div><span>16%</span></div>
+    <div class="bar"><span>Other</span><div style="width:20%"></div><span>10%</span></div>
+    <small>Sample data for illustration.</small>
+  </div>
+  <div>
+    <h2 style="margin-bottom:28px">One place for every team to hear customers</h2>
+    <dl>
+      <div><dt>Support tickets</dt><dd>Summaries, transcripts and attachments sit inside your help desk, so agents start with the full story.</dd></div>
+      <div><dt>Surveys and NPS</dt><dd>Customers can explain a score in their own words by video, voice or text.</dd></div>
+      <div><dt>Trends and alerts</dt><dd>Top themes, saved terms and scheduled reports keep every team up to date.</dd></div>
+      <div><dt>Your existing tools</dt><dd>Works alongside Zendesk, Intercom, Shopify and Slack.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band results" id="results"><div class="in">
+  <div class="head"><h2>What brands have reported</h2></div>
+  <ul>
+    <li><b>$454K</b>in churn stopped at Pendulum</li>
+    <li><b>$117K</b>saved at OneSkin</li>
+    <li><b>43%</b>lower cost per ticket at Meridian</li>
+    <li><b>39%</b>faster resolution at Road Runner Scooters</li>
+  </ul>
+  <p class="src">Figures from <a href="https://www.sendhark.com/case-studies" rel="noopener">Hark's published case studies</a>.</p>
+</div></section>
+
+<section class="band" id="start"><div class="in">
+  <div class="head"><h2>Live by the end of the first week</h2><p>Every customer gets one-on-one onboarding.</p></div>
+  <div class="line">
+    <div><h3>Days 1 to 3</h3><p>Get access, set up workflows and create launch assets.</p></div>
+    <div><h3>End of week 1</h3><p>Test everything and go live.</p></div>
+    <div><h3>Month 1 onward</h3><p>Review what customers said with the Hark team and share the findings.</p></div>
+  </div>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2>What do you want to understand about your customers?</h2>
+  <p>Ask Harold, the AI assistant on this page. Harold can answer questions and find a time for a 30-minute demo.</p>
+  <button class="btn" data-chat>Start a chat</button>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>This is a mock page made by Atonom to demo a website chat. It is not run by Hark. The Hark name and logo belong to Hark.</p>
+  <a href="https://www.sendhark.com/" rel="noopener">Visit Hark's real website</a>
+</div></footer>
+<p id="chat-note" role="status" hidden>The chat has not loaded. Reload the page and try again.</p>
+<script>
+// Every "Book a demo" style button opens the Atonom chat
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-chat]")) return;
+  const panel = document.getElementById("atonom-panel");
+  const launcher = document.getElementById("atonom-launcher");
+  const note = document.getElementById("chat-note");
+  if (!launcher) {
+    note.hidden = false;
+    setTimeout(() => { note.hidden = true; }, 5000);
+    return;
+  }
+  if (!panel?.classList.contains("is-open")) launcher.click();
+});
+</script>
+<!-- Atonom website chat -->
+<script src="https://app.getsignals.ai/chat-client/chat-loader.js?p=c82c756169f07b6d42ee70cd42e9ebd809e1ca9e" async></script>
+</body>
+</html>
